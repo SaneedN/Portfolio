@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      background: #f9f9f9;
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      width: 100%;
+      background: #000;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    header .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      border-bottom: 2px solid #fff;
+      padding-bottom: 5px;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1950&q=80') 
+                  no-repeat center center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      color: #fff;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8); 
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content h1 {
+      font-size: 60px;
+      font-family:cursive;
+
+      color:#f1bb59d6;
+      font-weight: 700;
+    }
+
+    .hero-content h2 {
+      font-size: 32px;
+      margin-top: 10px;
+      font-weight: 400;
+      height: 40px; /* reserve space to stop movement */
+      display: flex;
+      color:#e1b353;
+      align-items: center;
+      justify-content: center;
+      font-family:cursive;
+    }
+
+    .animated-text {
+      display: inline-block;
+      border-right: 2px solid #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% { border-color: transparent; }
+      25%, 75% { border-color: #fff; }
+    }
+
+    /* Sections */
+   section {
+  padding: 80px 50px;
+  text-align: center;
+  min-height: 100vh; 
+  scroll-margin-top: 100px; /* adjust for navbar height */
+}
+
+
+    section h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    section p {
+      max-width: 800px;
+      margin: auto;
+      font-size: 18px;
+      color: #555;
+    }
+
+    .services, .portfolio {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .profile-pic {
+  width: 185px;
+  height: 180px;
+  border-radius: 68%;      /* circle */
+  overflow: hidden;        /* keeps image inside circle */
+  border: 4px solid #9a9866;  /* white border around circle */
+  margin: 72px auto 20px;     /* center + spacing below */
+}
+
+.profile-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* crop nicely */
+}
+
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .contact {
+      background: #000;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <div class="logo">Portfolio</div>
+    <nav>
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+        <!-- Profile Image -->
+    <div class="profile-pic">
+      <img src="C:\Users\Sarvesh Naik\Downloads\IMG_20250628_144415_Bokeh-01.jpeg" alt="Profile Picture">
+    </div>
+
+      <h1>Hi, I am Saneed Naik</h1>
+      <h2><span class="animated-text"></span></h2>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      Hello! I am Saneed Naik, a passionate designer and developer. 
+      I specialize in creating modern, user-friendly, and visually appealing digital solutions.
+    </p>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <h2>Services</h2>
+    <div class="services">
+      <div class="card">Web Development</div>
+      <div class="card">UI/UX Design</div>
+      <div class="card">Branding</div>
+      <div class="card">Consulting</div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio">
+    <h2>Portfolio</h2>
+    <div class="portfolio">
+      <div class="card">Project 1</div>
+      <div class="card">Project 2</div>
+      <div class="card">Project 3</div>
+      <div class="card">Project 4</div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>Email: saneed.naik@example.com</p>
+    <p>Phone: +123 456 7890</p>
+  </section>
+
+  <!-- Scroll Spy + Animation Script -->
+  <script>
+    // Scroll Spy
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll("nav ul li a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+
+    // Typing Animation
+    const texts = ["Designer", "Developer", "Coder"];
+    let count = 0;
+    let index = 0;
+    let currentText = "";
+    let letter = "";
+    const animatedText = document.querySelector(".animated-text");
+
+    (function type() {
+      if (count === texts.length) count = 0;
+      currentText = texts[count];
+      letter = currentText.slice(0, ++index);
+
+      animatedText.textContent = letter;
+      if (letter.length === currentText.length) {
+        count++;
+        index = 0;
+        setTimeout(type, 1500);
+      } else {
+        setTimeout(type, 150);
+      }
+    })();
+
+    // Always start at top (home section) when page loads
+window.onload = function() {
+  window.scrollTo(0, 0);
+  document.querySelector('nav ul li a[href="#home"]').classList.add("active");
+};
+
+  </script>
+</body>
+</html>
